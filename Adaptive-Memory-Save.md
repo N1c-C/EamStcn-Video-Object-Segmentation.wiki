@@ -24,6 +24,7 @@ The values chosen were th<sub>f</sub>=4 and th<sub>m</sub>=1 which results in si
 
 # Adaptive Save Algorithm
 A single object video sequence with little or no motion does not require a high save-to-memory rate since little changes from the first to the last frame. Whereas multi-object sequences or videos with lots of rapid movement require a higher save rate to capture the differences in objects at critical points through time.<br/>
+
 Analysis of different types of motion in various video sequences from the DAVIS-17 dataset enables a simple set of rules to be established to determine when to save the current frame to memory. Note: these are very experimental and can be adjusted to suit the application.<br/>
 
 1.	The mask variation value (IV<sub>m</sub>) is greater than 0.3, or if it is above  0.25 and the image variation (IV<sub>f</sub>) is also higher than 0.25
