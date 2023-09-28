@@ -2,7 +2,7 @@
 # Trigger Function for Adaptive Memory Save
 
 
-The adaptive save function determines the amount of change in the image and segmentation masks between frames to determine if a frame should be saved to memory.
+The adaptive save function determines the amount of pixel change in the image and segmentation masks between frames to determine if a frame should be saved to memory.
 
 The image difference D<sub>f</sub> between frames is calculated from: 
 <p align="center">
