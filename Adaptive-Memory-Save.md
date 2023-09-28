@@ -18,7 +18,7 @@ In turn, the rate of  image and mask variation IV<sub>f</sub> and IV<sub>m</sub>
 
 
 The control model was used to experimentally determine the threshold values th<sub>f</sub> and th<sub>m</sub> by plotting their values for DAVIS-17 validation sequences and examining the results.
-The values chosen were th<sub>f</sub>=4 and th<sub>m</sub>=1 which results in similar ranges for IV<sub>f</sub> and IV<sub>m</sub>. 
+The values chosen were th<sub>f</sub> = 4 and th<sub>m</sub> = 1 which results in similar ranges for IV<sub>f</sub> and IV<sub>m</sub>. 
 
 <br/>
 
