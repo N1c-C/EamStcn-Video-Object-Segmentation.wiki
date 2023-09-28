@@ -1,14 +1,32 @@
+## 𝒥&ℱ Score When Saving Every Fifth Frame on the DAVIS-17 Validation Dataset (As per all memory models)
+<div align='center' width=50>
 
+Model | 𝒥&ℱ(%) | Frames Saved | Nvidia A100 - Frames Per Second
+ -- | :--: | :--: | :--:
+EamStcn_A   | 83.6 | 403 | 28.3
+EamStcn_B     | 82.76 | 403 | 38.1
+EamStcn_C    | 80.48 | 403 | 45.8
+EamStcn_D   | 83.10 | 403 | 37.8
+Control   | 81.52 | 403 | 42.9
 
-  |   |   |  
--- | -- | -- | --
-Model | ASR = None | ASR = 25 | ASR = 10 | ASR = 5 | SR = 5 | SR = 3
-% 𝒥&ℱ | Frs   Saved | % 𝒥&ℱ | Frs   Saved | % 𝒥&ℱ | Frs   Saved | % 𝒥&ℱ | Frs   Saved | % 𝒥&ℱ | Frs   Saved | % 𝒥&ℱ | Frs   Saved
-EamStcn A   (Best) | 82.67 | 330 | 83.24 | 349 | 84.30 | 383 | 83.98 | 444 | 83.6 | 403 | 83.96 | 666
-EamStcn B   (Efficiency) | 81.87 | 325 | 82.17 | 341 | 83.45 | 380 | 83.40 | 444 | 82.76 | 403 | 82.87 | 666
-EamStcn C   (Smallest) | 80.03 | 315 | 80.01 | 336 | 80.71 | 372 | 81.68 | 436 | 80.48 | 403 | 81.28 | 666
-EamStcn D   (Comparison) | 81.20 | 326 | 81.7 | 342 | 83.47 | 382 | 83.4 | 445 | 83.10 | 403 | 83.40 | 666
-Control | 81.53 | 339 | 81.71 | 356 | 81.68 | 391 | 81.78 | 449 | 81.52 | 403 | 81.71 | 666
+</div>
 
+* The results demonstrate an improvement in the 𝒥&ℱ Score of up to 2% when using EfficientNets instead of ResNets(control) for the two encoder networks
+* Across the validation dataset, a total of 403 frames are stored in the memory when the segmentation of every fifth frame is automatically saved.
+<br/><br/>
 
+## 𝒥&ℱ Score When Using an Adaptive Save Fucntion on the DAVIS-17 Validation Dataset
+<div align='center' width=50>
 
+Model| 𝒥&ℱ(%) | Frames Saved | Nvidia A100 - Frames Per Second 
+ -- | :--: | :--: | :--:
+EamStcn_A  | 84.30 | 383 | 28.6
+EamStcn_B     | 83.45 | 380 | 38.5
+EamStcn_C    | 80.71 | 372 | 46.4
+EamStcn_D   | 83.47 | 382 | 38.2
+Control   | 81.68 | 391 | 42.9
+</div>
+
+* The adaptive save algorithm improves the 𝒥&ℱ Score (0.2 - 0.7 %) by triggering the save function based on the critical movement in a video sequence
+* The adaptive save function reduces the total number of frames stored by about 5%. Fewer frames stored allow for longer videos to be segmented
+* Because we only need to encode a frame's value when saving it to memory the inference speed is increased. However, the increase is small because of the cost of calculating the rate of pixel change between frames 
